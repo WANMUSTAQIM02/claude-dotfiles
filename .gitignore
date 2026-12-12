@@ -2,9 +2,20 @@
 claude/skills/synced/
 claude/skills/.trash/
 
-# Leftovers from bootstrap/sync
-*.backup-*
+# Leftovers from bootstrap and claude-sync
+*.backup-[0-9]*
 .link-probe-*
 
-# Never commit credentials
+# Clutter that can appear inside linked folders
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+.omc/
+
+# Never commit credentials or keys
 .credentials.json
+.env
+.env.*
+*.pem
+*.key
