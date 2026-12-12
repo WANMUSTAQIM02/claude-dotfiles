@@ -49,7 +49,9 @@ for item in "${ITEMS[@]}"; do
   if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
     continue
   fi
-  if [ -e "$dst" ] || [ -L "$dst" ]; then
+  if [ -f "$dst" ] && [ ! -L "$dst" ] && cmp -s "$dst" "$src"; then
+    rm -f "$dst"    # same content as the repo: nothing to back up
+  elif [ -e "$dst" ] || [ -L "$dst" ]; then
     mv "$dst" "$dst.backup-$STAMP"
     log "Backed up $dst to $dst.backup-$STAMP"
   fi
