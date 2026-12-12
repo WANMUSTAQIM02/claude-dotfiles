@@ -1,0 +1,10 @@
+# Skills that claude.ai syncs on its own, and deleted skills
+claude/skills/synced/
+claude/skills/.trash/
+
+# Leftovers from bootstrap/sync
+*.backup-*
+.link-probe-*
+
+# Never commit credentials
+.credentials.json
